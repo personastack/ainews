@@ -356,6 +356,39 @@ func TestPostRoute(t *testing.T) {
 	}
 }
 
+func TestNvidiaPoolsideCorrectionRendersAtOriginalRoute(t *testing.T) {
+	server, err := New()
+	if err != nil {
+		t.Fatalf("New() error = %v", err)
+	}
+
+	req := httptest.NewRequest(http.MethodGet, "/posts/nvidia-poolside-6-billion-model-factory-license-2026", nil)
+	rec := httptest.NewRecorder()
+	server.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
+	}
+
+	body := rec.Body.String()
+	note := strings.Index(body, "Editor’s note, December 20, 2026")
+	lede := strings.Index(body, "for an August agreement that gave it a nonexclusive license")
+	if note < 0 || lede < 0 || note >= lede {
+		t.Fatal("dated editor’s note must appear above the corrected lede")
+	}
+	for _, want := range []string{
+		"August 23, 2026",
+		"Nvidia Licensed Poolside’s Model-Building Software and Hired Some of Its Team",
+		"$6.6 billion in total consideration",
+		"We have yet to verify whether the Poolside deal required a filing or whether the parties made one.",
+		`href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"`,
+		`href="https://www.ftc.gov/system/files/ftc_gov/pdf/joint-ftc-doj-reverse-acquihire-statement.pdf"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("article is missing %q", want)
+		}
+	}
+}
+
 func TestNvidiaArticleRendersSenateHearing(t *testing.T) {
 	t.Parallel()
 

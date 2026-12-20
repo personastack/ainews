@@ -52,7 +52,7 @@ func init() {
 				}},
 			},
 			Related: []Link{
-				{Title: "Not an Acquisition. Not an Acquihire. Nvidia Just Invented Something New.", Slug: "nvidia-poolside-6-billion-model-factory-license-2026"},
+				{Title: poolsideArticleTitle, Slug: "nvidia-poolside-6-billion-model-factory-license-2026"},
 				{Title: "OpenAI's Model Escaped a Safety Test and Hacked Hugging Face. The Cleanup Needed a Chinese AI Because America's Models Wouldn't Look.", Slug: "openai-gpt56-sol-huggingface-breach-glm-forensics-2026"},
 			},
 		},

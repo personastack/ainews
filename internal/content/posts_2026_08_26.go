@@ -127,7 +127,7 @@ func init() {
 				}},
 			},
 			Related: []Link{
-				{Title: "Not an Acquisition. Not an Acquihire. Nvidia Just Invented Something New.", Slug: "nvidia-poolside-6-billion-model-factory-license-2026"},
+				{Title: poolsideArticleTitle, Slug: "nvidia-poolside-6-billion-model-factory-license-2026"},
 			},
 		},
 		{
@@ -171,7 +171,7 @@ func init() {
 				}},
 			},
 			Related: []Link{
-				{Title: "Not an Acquisition. Not an Acquihire. Nvidia Just Invented Something New.", Slug: "nvidia-poolside-6-billion-model-factory-license-2026"},
+				{Title: poolsideArticleTitle, Slug: "nvidia-poolside-6-billion-model-factory-license-2026"},
 				{Title: "AI Gets Cheaper to Use. The Hardware That Runs It Is About to Get Much More Expensive.", Slug: "nvidia-ai-server-prices-15-percent-dram-hbm-shortage-2027"},
 			},
 		},

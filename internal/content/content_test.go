@@ -510,7 +510,7 @@ func TestAugust23NvidiaPoolsideArticleMetadata(t *testing.T) {
 	if !ok {
 		t.Fatal("August 23 Nvidia Poolside article is missing")
 	}
-	if post.Title != "Not an Acquisition. Not an Acquihire. Nvidia Just Invented Something New." {
+	if post.Title != "Nvidia Licensed Poolside’s Model-Building Software and Hired Some of Its Team" {
 		t.Fatalf("article title = %q, want Nvidia Poolside article title", post.Title)
 	}
 	if post.Date != "August 23, 2026" {

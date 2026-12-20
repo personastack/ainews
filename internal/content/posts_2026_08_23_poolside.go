@@ -63,6 +63,7 @@ func init() {
 			}},
 		},
 		Related: []Link{
+			{Title: reverseAcquihireTitle, Slug: reverseAcquihireSlug},
 			{Title: "OpenAI's Strongest Model Is Finally Here. Only 20 Companies Are Allowed to Touch It.", Slug: "openai-gpt-5-6-sol-government-gated-frontier-release-2026"},
 		},
 	}}, posts...)

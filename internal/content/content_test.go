@@ -49,6 +49,24 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestDecember21ReverseAcquihireArticlePublication(t *testing.T) {
+	publicationDate := time.Date(2026, time.December, 21, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), reverseAcquihireSlug) {
+		t.Fatal("follow-up appeared before December 21 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) == 0 || published[0].Slug != reverseAcquihireSlug {
+		t.Fatal("follow-up must lead the December 21 edition")
+	}
+	post := published[0]
+	if post.Date != "December 21, 2026" || post.Tag != "Policy" {
+		t.Fatalf("follow-up date = %q, tag = %q", post.Date, post.Tag)
+	}
+	if len(post.Related) != 1 || post.Related[0].Slug != "nvidia-poolside-6-billion-model-factory-license-2026" {
+		t.Fatalf("follow-up links = %#v, want the corrected Poolside article", post.Related)
+	}
+}
+
 func TestNovember28NvidiaArticlePublication(t *testing.T) {
 	const slug = "nvidia-huang-reinstated-ceo"
 	publicationDate := time.Date(2026, time.November, 28, 0, 0, 0, 0, time.UTC)
@@ -519,8 +537,8 @@ func TestAugust23NvidiaPoolsideArticleMetadata(t *testing.T) {
 	if post.Tag != "AI Industry / Market Structure" {
 		t.Fatalf("article tag = %q, want AI Industry / Market Structure", post.Tag)
 	}
-	if len(post.Related) != 1 || post.Related[0].Slug != "openai-gpt-5-6-sol-government-gated-frontier-release-2026" {
-		t.Fatalf("related links = %#v, want the government-gated frontier release article", post.Related)
+	if len(post.Related) != 2 || post.Related[0].Slug != reverseAcquihireSlug || post.Related[1].Slug != "openai-gpt-5-6-sol-government-gated-frontier-release-2026" {
+		t.Fatalf("related links = %#v, want the FTC/DOJ follow-up and the government-gated frontier release article", post.Related)
 	}
 	if len(post.Sections) == 0 || post.Sections[len(post.Sections)-1].Heading != "Sources" {
 		t.Fatal("article does not end with a Sources section")

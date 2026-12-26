@@ -75,6 +75,8 @@ func TestIndexIncludesPublishedStories(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 
+	assertArticleOnIndex(t, server, "openai-eim-1-internal-use-tighter-controls-2026",
+		"OpenAI to resume internal use of EIM-1 under tighter controls")
 	assertArticleOnIndex(t, server, "nvidia-huang-reinstated-ceo",
 		"Jensen Huang Is Back at Nvidia, but the Investigation Isn't Over")
 	assertArticleOnIndex(t, server, "openai-pachocki-perplexity-shared-limits",

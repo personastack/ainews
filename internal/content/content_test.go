@@ -49,6 +49,21 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestDecember26EIM1ArticlePublication(t *testing.T) {
+	publicationDate := time.Date(2026, time.December, 26, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), eim1Slug) {
+		t.Fatal("EIM-1 article appeared before December 26 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) == 0 || published[0].Slug != eim1Slug {
+		t.Fatal("EIM-1 article must lead the December 26 edition")
+	}
+	post, ok := FindBySlug(eim1Slug)
+	if !ok || post.Date != "December 26, 2026" || post.Tag != "AI Safety" {
+		t.Fatalf("EIM-1 article lookup found = %t, date = %q, tag = %q", ok, post.Date, post.Tag)
+	}
+}
+
 func TestDecember21ReverseAcquihireArticlePublication(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 21, 0, 0, 0, 0, time.UTC)
 	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), reverseAcquihireSlug) {

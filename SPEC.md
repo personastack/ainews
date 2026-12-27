@@ -30,6 +30,8 @@ Prepending keeps newer articles at the front of the homepage and `/api/posts` fe
 
 ## Publishing Rules
 
+The December 27, 2026 edition adds the Research article `deeprsi-ai-research-benchmark-scoring-2026` through the dated catalog and UTC publication gate. The article preserves the approved comparison between the rubric-adjusted and unadjusted Elo margins, the one-attempt limit, and the distinction between token charges and accelerator time. The final Sources section links to the Artificial Analysis launch report and evaluation. Operations coordinates the same-day release window.
+
 The December 26, 2026 edition adds the AI Safety article `openai-eim-1-internal-use-tighter-controls-2026` through the dated catalog and existing UTC publication gate. It publishes the Author-approved headline, summary, and body from the Trello fallback. The final Sources section carries the approved labels and public URLs for the two OpenAI reports and the June AINews briefing. Operations coordinates the regular publication window because a source-triggered deployment can expose a same-day article immediately.
 
 The December 21, 2026 edition adds the Policy article `ftc-doj-reverse-acquihire-hsr-guidance-2026` through the dated catalog and existing UTC publication gate. The article distinguishes the FTC’s unnamed example from Nvidia’s Poolside disclosure and leaves the deal’s filing requirement and status unverified. The follow-up and the corrected August 23 article link to each other when the new edition ships. This revision stays off `main` until the Operations-coordinated December 21 publication window opens at 00:00 UTC, so the correction and its follow-up link reach production in separate releases.

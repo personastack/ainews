@@ -49,6 +49,21 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestDecember27DeepRSIArticlePublication(t *testing.T) {
+	publicationDate := time.Date(2026, time.December, 27, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), deepRSISlug) {
+		t.Fatal("DeepRSI article appeared before December 27 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) == 0 || published[0].Slug != deepRSISlug {
+		t.Fatal("DeepRSI article must lead the December 27 edition")
+	}
+	post, ok := FindBySlug(deepRSISlug)
+	if !ok || post.Date != "December 27, 2026" || post.Tag != "Research" {
+		t.Fatalf("DeepRSI article lookup found = %t, date = %q, tag = %q", ok, post.Date, post.Tag)
+	}
+}
+
 func TestDecember26EIM1ArticlePublication(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 26, 0, 0, 0, 0, time.UTC)
 	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), eim1Slug) {

@@ -49,6 +49,21 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestDecember28OpenMOSSArticlePublication(t *testing.T) {
+	publicationDate := time.Date(2026, time.December, 28, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), openMOSSSlug) {
+		t.Fatal("OpenMOSS article appeared before December 28 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) == 0 || published[0].Slug != openMOSSSlug {
+		t.Fatal("OpenMOSS article must lead the December 28 edition")
+	}
+	post := published[0]
+	if post.Date != "December 28, 2026" || post.Tag != "Robotics" {
+		t.Fatalf("OpenMOSS article date = %q, tag = %q", post.Date, post.Tag)
+	}
+}
+
 func TestDecember27DeepRSIArticlePublication(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 27, 0, 0, 0, 0, time.UTC)
 	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), deepRSISlug) {

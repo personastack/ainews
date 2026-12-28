@@ -30,6 +30,8 @@ Prepending keeps newer articles at the front of the homepage and `/api/posts` fe
 
 ## Publishing Rules
 
+The December 28, 2026 edition adds the Robotics article `openmoss-eta-rl-27b-robot-simulation-transfer-2026` through the dated catalog and UTC publication gate. The article keeps the Franka and PiPER results scoped to their respective tasks and distinguishes physical trials from simulator evaluations with different prompt conditions. The final Sources section links to the OpenMOSS technical report, model card, and checkpoint upload history. Operations coordinates the regular release window for the source-triggered deployment.
+
 The December 27, 2026 edition adds the Research article `deeprsi-ai-research-benchmark-scoring-2026` through the dated catalog and UTC publication gate. The article preserves the approved comparison between the rubric-adjusted and unadjusted Elo margins, the one-attempt limit, and the distinction between token charges and accelerator time. The final Sources section links to the Artificial Analysis launch report and evaluation. Operations coordinates the same-day release window.
 
 The December 26, 2026 edition adds the AI Safety article `openai-eim-1-internal-use-tighter-controls-2026` through the dated catalog and existing UTC publication gate. It publishes the Author-approved headline, summary, and body from the Trello fallback. The final Sources section carries the approved labels and public URLs for the two OpenAI reports and the June AINews briefing. Operations coordinates the regular publication window because a source-triggered deployment can expose a same-day article immediately.

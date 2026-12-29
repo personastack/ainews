@@ -75,6 +75,8 @@ func TestIndexIncludesPublishedStories(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 
+	assertArticleOnIndex(t, server, "sk-hynix-32gb-hbm4e-production-customer-qualification",
+		"SK hynix starts production of its 32GB HBM4E memory")
 	assertArticleOnIndex(t, server, "openmoss-eta-rl-27b-robot-simulation-transfer-2026",
 		"OpenMOSS’s simulation-trained robot agent gets mixed results on real hardware")
 	assertArticleOnIndex(t, server, "deeprsi-ai-research-benchmark-scoring-2026",

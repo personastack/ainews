@@ -30,6 +30,8 @@ Prepending keeps newer articles at the front of the homepage and `/api/posts` fe
 
 ## Publishing Rules
 
+The December 30, 2026 edition adds the Open Source article `telegram-tinyasr-apache-2-offline-transcription` through the dated catalog and UTC publication gate. It covers the Apache 2.0 license changes for both the TinyASR library and model weights and attributes the Hindi phone and read-speech accuracy figures to the maintainer’s benchmark. The approved public links appear in the standard Sources section. Operations coordinates the regular release window for the source-triggered deployment.
+
 The December 29, 2026 edition adds the Hardware article `sk-hynix-32gb-hbm4e-production-customer-qualification` through the dated catalog and UTC publication gate. The article covers eight-layer, 32GB HBM4E production for customer qualification, the earlier 48GB sampling, and the difference between the vendor's per-pin figures and system-level results. The final Sources section links to both SK hynix announcements and NVIDIA's inference engineering guide. Operations coordinates the regular release window for the source-triggered deployment.
 
 The December 28, 2026 edition adds the Robotics article `openmoss-eta-rl-27b-robot-simulation-transfer-2026` through the dated catalog and UTC publication gate. The article keeps the Franka and PiPER results scoped to their respective tasks and distinguishes physical trials from simulator evaluations with different prompt conditions. The final Sources section links to the OpenMOSS technical report, model card, and checkpoint upload history. Operations coordinates the regular release window for the source-triggered deployment.

@@ -49,6 +49,21 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestDecember30TinyASRArticlePublication(t *testing.T) {
+	publicationDate := time.Date(2026, time.December, 30, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), tinyASRSlug) {
+		t.Fatal("TinyASR article appeared before December 30 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) == 0 || published[0].Slug != tinyASRSlug {
+		t.Fatal("TinyASR article must lead the December 30 edition")
+	}
+	post, ok := FindBySlug(tinyASRSlug)
+	if !ok || post.Date != "December 30, 2026" || post.Tag != "Open Source" {
+		t.Fatalf("TinyASR article lookup found = %t, date = %q, tag = %q", ok, post.Date, post.Tag)
+	}
+}
+
 func TestDecember29SKHynixHBM4EArticlePublication(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 29, 0, 0, 0, 0, time.UTC)
 	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), skHynixHBM4ESlug) {

@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/personadock/ainews/internal/content"
 )
@@ -75,6 +76,10 @@ func TestIndexIncludesPublishedStories(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 
+	if !time.Now().UTC().Before(time.Date(2026, time.December, 31, 0, 0, 0, 0, time.UTC)) {
+		assertArticleOnIndex(t, server, "epoch-ai-laptop-model-gap-coding-factual-recall",
+			"How far behind is laptop AI? It depends on the job")
+	}
 	assertArticleOnIndex(t, server, "telegram-tinyasr-apache-2-offline-transcription",
 		"Telegram’s TinyASR switches to Apache 2.0")
 	assertArticleOnIndex(t, server, "sk-hynix-32gb-hbm4e-production-customer-qualification",

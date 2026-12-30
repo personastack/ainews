@@ -30,6 +30,8 @@ Prepending keeps newer articles at the front of the homepage and `/api/posts` fe
 
 ## Publishing Rules
 
+The December 31, 2026 edition adds the Research article `epoch-ai-laptop-model-gap-coding-factual-recall` through the dated catalog and UTC publication gate. The article distinguishes Epoch AI’s software benchmark gaps and factual recall without lookup from the fitted Capabilities Index trend. It describes the laptop trial as three configurations running the coding portion of one task on a 48 GB M5 Pro MacBook Pro. The standard Sources section preserves the approved study and methodology links. Operations coordinates the regular release window for the source-triggered deployment.
+
 The December 30, 2026 edition adds the Open Source article `telegram-tinyasr-apache-2-offline-transcription` through the dated catalog and UTC publication gate. It covers the Apache 2.0 license changes for both the TinyASR library and model weights and attributes the Hindi phone and read-speech accuracy figures to the maintainer’s benchmark. The approved public links appear in the standard Sources section. Operations coordinates the regular release window for the source-triggered deployment.
 
 The TinyASR article’s in-place correction adds a licensing note immediately after the opening paragraph. It records that the only crates.io release as of December 30 was `tinyasr` 0.1.0, whose manifest declares `GPL-3.0-or-later` and whose archive includes the GPLv3 license text. The note dates the separate upstream source and model-weight changes to Apache 2.0 to December 29. The existing Sources section links to the versioned crate page.

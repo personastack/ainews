@@ -49,6 +49,20 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestDecember31EpochLaptopModelGapPublication(t *testing.T) {
+	publicationDate := time.Date(2026, time.December, 31, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Nanosecond)), epochLaptopModelGapSlug) {
+		t.Fatal("laptop AI article appeared before December 31 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) == 0 || published[0].Slug != epochLaptopModelGapSlug {
+		t.Fatal("laptop AI article must lead the December 31 edition")
+	}
+	if post := published[0]; post.Date != "December 31, 2026" || post.Tag != "Research" {
+		t.Fatalf("laptop AI article date = %q, tag = %q", post.Date, post.Tag)
+	}
+}
+
 func TestDecember30TinyASRArticlePublication(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 30, 0, 0, 0, 0, time.UTC)
 	if containsSlug(publishedPosts(publicationDate.Add(-time.Second)), tinyASRSlug) {

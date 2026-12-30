@@ -366,6 +366,34 @@ func TestPostRoute(t *testing.T) {
 	}
 }
 
+func TestTinyASRLicensingCorrectionRendersAtOriginalRoute(t *testing.T) {
+	server, err := New()
+	if err != nil {
+		t.Fatalf("New() error = %v", err)
+	}
+
+	req := httptest.NewRequest(http.MethodGet, "/posts/telegram-tinyasr-apache-2-offline-transcription", nil)
+	rec := httptest.NewRecorder()
+	server.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want %d", rec.Code, http.StatusOK)
+	}
+
+	body := rec.Body.String()
+	opening := strings.Index(body, "<p>Telegram’s TinyASR speech recognition library")
+	note := strings.Index(body, `<p><strong>Licensing note.</strong> As of Dec. 30, <code>tinyasr</code> 0.1.0 was still the only release on crates.io. Its manifest declares <code>GPL-3.0-or-later</code>, and the archive includes the GPLv3 license text. The upstream GitHub source and Telegram’s Hugging Face model weights switched to Apache 2.0 on Dec. 29.</p>`)
+	next := strings.Index(body, "<p>TinyASR splits recognition")
+	if opening < 0 || note <= opening || next <= note {
+		t.Error("the licensing note must render as its own paragraph between the opening and recognition paragraphs")
+	}
+
+	_, sources, ok := strings.Cut(body, "<h2>Sources</h2>")
+	sources, _, _ = strings.Cut(sources, "</section>")
+	if !ok || !strings.Contains(sources, `<a href="https://crates.io/crates/tinyasr/0.1.0">Published tinyasr 0.1.0 crate</a>`) {
+		t.Error("the Sources section is missing the versioned crate link")
+	}
+}
+
 func TestNvidiaPoolsideCorrectionRendersAtOriginalRoute(t *testing.T) {
 	server, err := New()
 	if err != nil {

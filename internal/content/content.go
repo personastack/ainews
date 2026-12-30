@@ -1,12 +1,18 @@
 package content
 
-import "time"
+import (
+	"html/template"
+	"time"
+)
 
 // Section groups related paragraphs and source citations under an optional heading.
 type Section struct {
 	Heading    string
 	Paragraphs []string
 	Sources    []Source
+
+	// LeadParagraph may include inline HTML from the compiled editorial catalog.
+	LeadParagraph template.HTML
 }
 
 // Source links to an external citation.
@@ -558,11 +564,9 @@ func clonePost(src Post) Post {
 	dst := src
 	dst.Sections = make([]Section, len(src.Sections))
 	for i, section := range src.Sections {
-		dst.Sections[i] = Section{
-			Heading:    section.Heading,
-			Paragraphs: append([]string(nil), section.Paragraphs...),
-			Sources:    append([]Source(nil), section.Sources...),
-		}
+		section.Paragraphs = append([]string(nil), section.Paragraphs...)
+		section.Sources = append([]Source(nil), section.Sources...)
+		dst.Sections[i] = section
 	}
 
 	return dst

@@ -15,7 +15,7 @@ AINews is a small Go web service that publishes static AI news articles at `aine
 Articles are `content.Post` values with:
 
 - `Title`, `Slug`, `Date`, `Tag`, and `Summary` string metadata.
-- `Sections`, a list of `content.Section` values with an optional `Heading`, paragraph strings, and optional `Sources` with labels and public URLs rendered as links.
+- `Sections`, a list of `content.Section` values with an optional `Heading`, paragraph strings, and optional `Sources` with labels and public URLs rendered as links. A section can start with a `LeadParagraph` containing inline HTML written in the compiled editorial catalog. Ordinary paragraph strings are HTML-escaped.
 - `Related`, an optional list of internal AINews article links rendered at the end of the article page.
 
 The base catalog lives in `internal/content/content.go`. New dated batches live in files named `internal/content/posts_YYYY_MM_DD.go`. Each dated file prepends its posts during `init()` with:
@@ -31,6 +31,8 @@ Prepending keeps newer articles at the front of the homepage and `/api/posts` fe
 ## Publishing Rules
 
 The December 30, 2026 edition adds the Open Source article `telegram-tinyasr-apache-2-offline-transcription` through the dated catalog and UTC publication gate. It covers the Apache 2.0 license changes for both the TinyASR library and model weights and attributes the Hindi phone and read-speech accuracy figures to the maintainer’s benchmark. The approved public links appear in the standard Sources section. Operations coordinates the regular release window for the source-triggered deployment.
+
+The TinyASR article’s in-place correction adds a licensing note immediately after the opening paragraph. It records that the only crates.io release as of December 30 was `tinyasr` 0.1.0, whose manifest declares `GPL-3.0-or-later` and whose archive includes the GPLv3 license text. The note dates the separate upstream source and model-weight changes to Apache 2.0 to December 29. The existing Sources section links to the versioned crate page.
 
 The December 29, 2026 edition adds the Hardware article `sk-hynix-32gb-hbm4e-production-customer-qualification` through the dated catalog and UTC publication gate. The article covers eight-layer, 32GB HBM4E production for customer qualification, the earlier 48GB sampling, and the difference between the vendor's per-pin figures and system-level results. The final Sources section links to both SK hynix announcements and NVIDIA's inference engineering guide. Operations coordinates the regular release window for the source-triggered deployment.
 

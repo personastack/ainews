@@ -1,9 +1,33 @@
 package content
 
 const epochLaptopModelGapSlug = "epoch-ai-laptop-model-gap-coding-factual-recall"
+const inclusionAIAirPreviewSlug = "inclusionai-llada3-air-preview-self-speculative-decoding"
 
 func init() {
 	posts = append([]Post{{
+		Title:   "InclusionAI’s new vision model drafts and checks its own tokens",
+		Slug:    inclusionAIAirPreviewSlug,
+		Date:    "December 31, 2026",
+		Tag:     "Models",
+		Summary: "Ant Group’s open-weight preview shows how one checkpoint can speed up text generation, and why a faster model step tells only part of the story for a tool-using agent.",
+		Sections: []Section{
+			{Paragraphs: []string{
+				`Ant Group’s InclusionAI released the weights for LLaDA3.0-Air-Preview on December 30 under the MIT license. The model accepts images and text and replies in text. It can propose several output tokens at once and check those proposals using the same model. InclusionAI reports that general requests completed 3.27× as fast as with conventional decoding on the same checkpoint. Its agent tests show how that gain changes depending on when you stop the clock.`,
+				`Conventional autoregressive decoding chooses one token at a time, using the preceding text to choose the next. InclusionAI trained one model both to predict the next token and to fill in missing stretches of text. In its self-speculative mode, the model uses block diffusion to draft several positions in parallel. A single autoregressive pass then verifies the candidates against their preceding context. When the draft is accurate, a round can advance the answer by several tokens without running a separate drafting model.`,
+				`InclusionAI timed samples from 16 benchmarks using the same BF16 checkpoint in both modes. Vision-language requests completed 2.58× as fast across four benchmarks. Across six agent benchmarks, decoding alone ran 3.35× as fast. When InclusionAI timed the broader model step, the reported speedup averaged 2.44×. A finished agent task can also include waiting for a search service, a database or a sandbox. The team measured speed and quality separately, so these ratios leave open how much acceleration a deployment would see at the same answer quality.`,
+				`The documented SGLang setup gives developers a starting point for measuring that gap. The full snapshot takes about 233 GiB of disk space, and the example runs on four GPUs with one active request. SGLang’s tokens-per-forward-pass metric counts both drafting and verification passes and excludes prompt processing. The number shows how much text each pass yields. To see how that translates into a faster service, track tokens per second and total request time as concurrency rises. For an assistant that searches documents, time the search separately and check whether the faster run still finds the right evidence.`,
+			}},
+			{Heading: "Sources", Sources: []Source{
+				{Label: "Weight release", URL: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/commit/04c7c7c0e05ca6d352e6e69b7ec72f3a5acca951"},
+				{Label: "Model card and timing results", URL: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#self-spec-speedups"},
+				{Label: "Weight license", URL: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/153b6250295304060e8cd0087d092165ed7e0101/LICENSE"},
+				{Label: "Architecture and training", URL: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#architecture"},
+				{Label: "Timing table and evaluation notes", URL: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#self-spec-speedups"},
+				{Label: "Serving instructions", URL: "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview#quick-start"},
+				{Label: "SGLang measurement notes", URL: "https://github.com/AsaHIXx/sglang/blob/d3506c46fcf6362205f06a840058de0072a613b7/examples/llada3/README.md"},
+			}},
+		},
+	}, {
 		Title:   "How far behind is laptop AI? It depends on the job",
 		Slug:    epochLaptopModelGapSlug,
 		Date:    "December 31, 2026",

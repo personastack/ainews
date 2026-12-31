@@ -49,16 +49,20 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
-func TestDecember31EpochLaptopModelGapPublication(t *testing.T) {
+func TestDecember31ArticlePublicationOrder(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 31, 0, 0, 0, 0, time.UTC)
-	if containsSlug(publishedPosts(publicationDate.Add(-time.Nanosecond)), epochLaptopModelGapSlug) {
-		t.Fatal("laptop AI article appeared before December 31 UTC")
+	before := publishedPosts(publicationDate.Add(-time.Nanosecond))
+	if containsSlug(before, inclusionAIAirPreviewSlug) || containsSlug(before, epochLaptopModelGapSlug) {
+		t.Fatal("a December 31 article appeared before December 31 UTC")
 	}
 	published := publishedPosts(publicationDate)
-	if len(published) == 0 || published[0].Slug != epochLaptopModelGapSlug {
-		t.Fatal("laptop AI article must lead the December 31 edition")
+	if len(published) < 2 || published[0].Slug != inclusionAIAirPreviewSlug || published[1].Slug != epochLaptopModelGapSlug {
+		t.Fatal("InclusionAI and Epoch AI must lead the December 31 catalog in that order")
 	}
-	if post := published[0]; post.Date != "December 31, 2026" || post.Tag != "Research" {
+	if post := published[0]; post.Date != "December 31, 2026" || post.Tag != "Models" {
+		t.Fatalf("InclusionAI article date = %q, tag = %q", post.Date, post.Tag)
+	}
+	if post := published[1]; post.Date != "December 31, 2026" || post.Tag != "Research" {
 		t.Fatalf("laptop AI article date = %q, tag = %q", post.Date, post.Tag)
 	}
 }

@@ -49,6 +49,21 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestJanuary1KimiFlashCachePublication(t *testing.T) {
+	publicationDate := time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)
+	before := publishedPosts(publicationDate.Add(-time.Nanosecond))
+	if containsSlug(before, kimiFlashCacheSlug) {
+		t.Fatal("Kimi Flash article appeared before January 1 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) < 2 || published[0].Slug != kimiFlashCacheSlug || published[1].Slug != inclusionAIAirPreviewSlug {
+		t.Fatal("Kimi Flash must lead the January 1 edition, followed by InclusionAI")
+	}
+	if post := published[0]; post.Date != "January 1, 2027" || post.Tag != "Models" {
+		t.Fatalf("Kimi Flash article date = %q, tag = %q", post.Date, post.Tag)
+	}
+}
+
 func TestDecember31ArticlePublicationOrder(t *testing.T) {
 	publicationDate := time.Date(2026, time.December, 31, 0, 0, 0, 0, time.UTC)
 	before := publishedPosts(publicationDate.Add(-time.Nanosecond))

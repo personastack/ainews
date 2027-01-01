@@ -1,9 +1,43 @@
 package content
 
-const kimiFlashCacheSlug = "kimi-k3-2-flash-api-prompt-cache-pricing"
+const (
+	kandinsky3DSlug    = "kandinsky3d-mesh-before-materials"
+	kimiFlashCacheSlug = "kimi-k3-2-flash-api-prompt-cache-pricing"
+)
 
 func init() {
 	posts = append([]Post{{
+		Title:   "Kandinsky3D lets artists fix the mesh before adding materials",
+		Slug:    kandinsky3DSlug,
+		Date:    "January 1, 2027",
+		Tag:     "Models",
+		Summary: "Sber released separate models for generating a 3D shape and texturing it. Its benchmark shows a trade-off between speed, memory and visual preference, while leaving artists’ cleanup time unmeasured.",
+		Sections: []Section{
+			{Paragraphs: []string{
+				`Sber announced the release of Kandinsky3D’s code and weights on December 30, giving artists a way to turn a reference image into a 3D asset in two separate passes. The first builds the mesh. The second applies materials to a mesh the artist can inspect or edit first. That break matters if a thin feature disappears or a surface needs repair before the asset goes into a game, a render or a slicer.`,
+				`The geometry model starts with a rough shape, then uses 32,768 sample points on its surface to refine it. It estimates where the surface lies at a grid resolution of 2048³, then extracts the triangles. The texture model takes the source image and a mesh, preserves how the mesh’s faces connect, and assigns base color, metallic properties and roughness. It exports the result as a GLB file.`,
+			}},
+			{Heading: "What the comparisons measured", Paragraphs: []string{
+				`On about 900 internal object images, Sber reported a median geometry generation time of 105.6 seconds and peak GPU memory of 37.4 GiB for Kandinsky3D on an Nvidia H100. TRELLIS.2 took 24.8 seconds and peaked at 49.1 GiB. The timings stop at the mesh, before materials or manual edits. In a visual comparison of the resulting shapes, five people rated each pair. Kandinsky3D was the most common choice for 59.4% of objects, and TRELLIS.2 for 19.4%. The other objects were most often rated as having two good or two bad outputs.`,
+				`Sber also ran a dragon mesh through Bambu Studio. The slicer flagged zero non-manifold edges, one kind of mesh connectivity error, for Kandinsky3D and Direct3D-V3. It flagged 278 for TRELLIS.2. That check covered one object and one kind of flaw. Elsewhere in the release, Sber shows a transparent gearbox cover that the model omitted altogether.`,
+				`Sber lists its code and both sets of weights under Apache 2.0. The geometry pipeline also needs Meta’s DINOv3 ViT-H+ image encoder, which requires separate access on Hugging Face. With the mesh and materials available separately, the next practical test is to give artists the same reference images and time how long it takes them to get an asset they can use.`,
+			}},
+			{Heading: "Sources", Sources: []Source{
+				{Label: "Sber’s release", URL: "https://habr.com/ru/companies/sberbank/articles/1126662/"},
+				{Label: "Geometry model", URL: "https://huggingface.co/ai-forever/Kandinsky3D-geo"},
+				{Label: "Texturing workflow", URL: "https://github.com/ai-forever/Kandinsky3D#texture-a-mesh"},
+				{Label: "Texture model", URL: "https://huggingface.co/ai-forever/Kandinsky3D-tex"},
+				{Label: "Geometry benchmark", URL: "https://github.com/ai-forever/Kandinsky3D#geometry-benchmarks"},
+				{Label: "Sber’s evaluation method", URL: "https://habr.com/ru/companies/sberbank/articles/1126662/"},
+				{Label: "Dragon comparison", URL: "https://github.com/ai-forever/Kandinsky3D#high-detail-clean-topology"},
+				{Label: "Sber’s examples and limitations", URL: "https://habr.com/ru/companies/sberbank/articles/1126662/"},
+				{Label: "Code and setup", URL: "https://github.com/ai-forever/Kandinsky3D#before-you-start"},
+				{Label: "Geometry weights", URL: "https://huggingface.co/ai-forever/Kandinsky3D-geo"},
+				{Label: "Texture weights", URL: "https://huggingface.co/ai-forever/Kandinsky3D-tex"},
+				{Label: "DINOv3 access", URL: "https://huggingface.co/facebook/dinov3-vith16plus-pretrain-lvd1689m"},
+			}},
+		},
+	}, {
 		Title:   "Kimi K3.2 Flash reaches the API. When does the longer cache pay off?",
 		Slug:    kimiFlashCacheSlug,
 		Date:    "January 1, 2027",

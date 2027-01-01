@@ -49,18 +49,20 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
-func TestJanuary1KimiFlashCachePublication(t *testing.T) {
+func TestJanuary1ArticlePublicationOrder(t *testing.T) {
 	publicationDate := time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)
 	before := publishedPosts(publicationDate.Add(-time.Nanosecond))
-	if containsSlug(before, kimiFlashCacheSlug) {
-		t.Fatal("Kimi Flash article appeared before January 1 UTC")
+	if containsSlug(before, kandinsky3DSlug) || containsSlug(before, kimiFlashCacheSlug) {
+		t.Fatal("a January 1 article appeared before January 1 UTC")
 	}
 	published := publishedPosts(publicationDate)
-	if len(published) < 2 || published[0].Slug != kimiFlashCacheSlug || published[1].Slug != inclusionAIAirPreviewSlug {
-		t.Fatal("Kimi Flash must lead the January 1 edition, followed by InclusionAI")
+	if len(published) < 3 || published[0].Slug != kandinsky3DSlug || published[1].Slug != kimiFlashCacheSlug || published[2].Slug != inclusionAIAirPreviewSlug {
+		t.Fatal("Kandinsky3D, Kimi Flash and InclusionAI must lead the catalog in that order")
 	}
-	if post := published[0]; post.Date != "January 1, 2027" || post.Tag != "Models" {
-		t.Fatalf("Kimi Flash article date = %q, tag = %q", post.Date, post.Tag)
+	for _, post := range published[:2] {
+		if post.Date != "January 1, 2027" || post.Tag != "Models" {
+			t.Errorf("%s date = %q, tag = %q", post.Slug, post.Date, post.Tag)
+		}
 	}
 }
 

@@ -76,6 +76,10 @@ func TestIndexIncludesPublishedStories(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 
+	if !time.Now().UTC().Before(time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)) {
+		assertArticleOnIndex(t, server, "kandinsky3d-mesh-before-materials",
+			"Kandinsky3D lets artists fix the mesh before adding materials")
+	}
 	if !time.Now().UTC().Before(time.Date(2026, time.December, 31, 0, 0, 0, 0, time.UTC)) {
 		assertArticleOnIndex(t, server, "epoch-ai-laptop-model-gap-coding-factual-recall",
 			"How far behind is laptop AI? It depends on the job")

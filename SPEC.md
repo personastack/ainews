@@ -30,6 +30,8 @@ Prepending keeps newer articles at the front of the homepage and `/api/posts` fe
 
 ## Publishing Rules
 
+The January 2, 2027 edition adds the Agents article `tencent-hy4-1-flash-desktop-agent-cost` through the dated catalog and UTC publication gate. It distinguishes the WorkBuddy trial from TokenHub pricing, attributes the OSWorld 2.1 result to Tencent, and separates checkpoint storage from serving memory. The Sources section preserves the eight approved links. Operations coordinates the source-triggered release at least 12 hours after Kandinsky3D’s verified production rollout. Confirm the publication date before pushing.
+
 The second January 1, 2027 edition adds the Models article `kandinsky3d-mesh-before-materials` ahead of Kimi Flash in the dated catalog. It covers Kandinsky3D’s mesh and material passes, Sber’s internal geometry benchmark, and the limits of its preference ratings and single-object topology check. The Sources section preserves the approved release, benchmark, and model links. Both editions share the UTC date gate, so Operations coordinates the source-triggered push at least 12 hours after Kimi Flash’s verified production rollout. Confirm the publication date before pushing.
 
 The January 1, 2027 edition adds the Models article `kimi-k3-2-flash-api-prompt-cache-pricing` through the dated catalog and UTC publication gate. It covers Moonshot’s pay-as-you-go API, identifies the shared prefix as the unit of the five-minute and one-hour cache cost examples, and links to the primary pricing, caching, and model documentation in the standard Sources section. Operations coordinates the source-triggered release at least 12 hours after the verified InclusionAI rollout.

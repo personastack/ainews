@@ -49,6 +49,20 @@ func TestPostsHaveUniqueSlugs(t *testing.T) {
 	}
 }
 
+func TestJanuary2TencentHy41FlashPublication(t *testing.T) {
+	publicationDate := time.Date(2027, time.January, 2, 0, 0, 0, 0, time.UTC)
+	if containsSlug(publishedPosts(publicationDate.Add(-time.Nanosecond)), tencentHy41FlashSlug) {
+		t.Fatal("Tencent Hy4.1 flash article appeared before January 2 UTC")
+	}
+	published := publishedPosts(publicationDate)
+	if len(published) < 3 || published[0].Slug != tencentHy41FlashSlug || published[1].Slug != kandinsky3DSlug || published[2].Slug != kimiFlashCacheSlug {
+		t.Fatal("Tencent, Kandinsky3D and Kimi Flash must lead the catalog in that order")
+	}
+	if post := published[0]; post.Date != "January 2, 2027" || post.Tag != "Agents" {
+		t.Fatalf("Tencent Hy4.1 flash article date = %q, tag = %q", post.Date, post.Tag)
+	}
+}
+
 func TestJanuary1ArticlePublicationOrder(t *testing.T) {
 	publicationDate := time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)
 	before := publishedPosts(publicationDate.Add(-time.Nanosecond))

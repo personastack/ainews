@@ -76,6 +76,10 @@ func TestIndexIncludesPublishedStories(t *testing.T) {
 		t.Fatalf("New() error = %v", err)
 	}
 
+	if !time.Now().UTC().Before(time.Date(2027, time.January, 2, 0, 0, 0, 0, time.UTC)) {
+		assertArticleOnIndex(t, server, "tencent-hy4-1-flash-desktop-agent-cost",
+			"Tencent’s desktop agent keeps the same token prices. What does a finished job cost?")
+	}
 	if !time.Now().UTC().Before(time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC)) {
 		assertArticleOnIndex(t, server, "kandinsky3d-mesh-before-materials",
 			"Kandinsky3D lets artists fix the mesh before adding materials")
